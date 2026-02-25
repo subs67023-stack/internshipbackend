@@ -1,3 +1,4 @@
+const express = require('express');
 const { createBoard, getUserBoards, getBoardById, inviteMember } = require('../controllers/boardController');
 const { createSnapshot, getSnapshots } = require('../controllers/snapshotController');
 const authMiddleware = require('../middleware/authMiddleware');
