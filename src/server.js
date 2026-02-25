@@ -16,10 +16,17 @@ const taskRoutes = require('./routes/taskRoutes');
 
 const app = express();
 const server = http.createServer(app);
+
+const allowedOrigins = [
+    'http://localhost:5173',
+    'https://internshipfrontend-kappa.vercel.app'
+];
+
 const io = new Server(server, {
     cors: {
-        origin: '*', // Adjust for production (e.g., Vercel URL)
+        origin: allowedOrigins,
         methods: ['GET', 'POST'],
+        credentials: true
     },
 });
 
@@ -27,7 +34,13 @@ const io = new Server(server, {
 app.use(helmet());
 app.use(morgan('dev'));
 app.use(cors({
-    origin: '*', // Adjust for production
+    origin: (origin, callback) => {
+        if (!origin || allowedOrigins.includes(origin)) {
+            callback(null, true);
+        } else {
+            callback(new Error('Not allowed by CORS'));
+        }
+    },
     credentials: true
 }));
 app.use(express.json());
