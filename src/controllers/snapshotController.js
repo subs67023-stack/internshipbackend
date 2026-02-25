@@ -1,7 +1,7 @@
 const prisma = require('../utils/prisma');
 
 const createSnapshot = async (req, res) => {
-    const { board_id } = req.params;
+    const { id: board_id } = req.params;
 
     try {
         const board = await prisma.board.findUnique({
